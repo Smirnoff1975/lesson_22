@@ -1,12 +1,12 @@
 ENV['VAGRANT_SERVER_URL'] = 'https://vagrant.elab.pro'
 
-# Так как имеем проблему доступа к базе боксов на https://www.vagrantup.com/ указываем в качестве источника российское зеркало
+# РўР°Рє РєР°Рє РёРјРµРµРј РїСЂРѕР±Р»РµРјСѓ РґРѕСЃС‚СѓРїР° Рє Р±Р°Р·Рµ Р±РѕРєСЃРѕРІ РЅР° https://www.vagrantup.com/ СѓРєР°Р·С‹РІР°РµРј РІ РєР°С‡РµСЃС‚РІРµ РёСЃС‚РѕС‡РЅРёРєР° СЂРѕСЃСЃРёР№СЃРєРѕРµ Р·РµСЂРєР°Р»Рѕ
 
 Vagrant.configure("2") do |config|
     config.vm.box = "ubuntu/jammy64"
     config.vm.hostname = "srv"
     config.vm.define "test-prometheus"
-# будем использовать образ ubuntu/jammy64, это ubuntu 22.04
+# Р±СѓРґРµРј РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ РѕР±СЂР°Р· ubuntu/jammy64, СЌС‚Рѕ ubuntu 22.04
 
     config.vm.provider "virtualbox" do |vb|
       vb.memory = 2048
