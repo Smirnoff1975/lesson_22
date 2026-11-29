@@ -1,0 +1,63 @@
+ENV['VAGRANT_SERVER_URL'] = 'https://vagrant.elab.pro'
+
+# Так как имеем проблему доступа к базе боксов на https://www.vagrantup.com/ указываем в качестве источника российское зеркало
+
+Vagrant.configure("2") do |config|
+    config.vm.box = "ubuntu/jammy64"
+    config.vm.hostname = "srv"
+    config.vm.define "test-prometheus"
+# будем использовать образ ubuntu/jammy64, это ubuntu 22.04
+
+    config.vm.provider "virtualbox" do |vb|
+      vb.memory = 2048
+      vb.cpus = 2
+      vb.name = "test-prometheus"
+      vb.customize ['modifyvm', :id, '--audio', 'none']
+    end
+
+    config.vm.network("public_network", ip: "192.168.0.114", adapter: 2, netmask: "255.255.255.0")
+
+
+    config.vm.network "forwarded_port", guest: 9090, host: 9090, host_ip: "127.0.0.1"
+    config.vm.network "forwarded_port", guest: 9093, host: 9093, host_ip: "127.0.0.1"
+    config.vm.network "forwarded_port", guest: 9100, host: 9100, host_ip: "127.0.0.1"
+    config.vm.network "forwarded_port", guest: 3000, host: 3000, host_ip: "127.0.0.1"
+
+    config.vm.synced_folder "./", "/home/vagrant/docker"
+
+
+    config.vm.provision "shell", inline: <<-SHELL
+          sed -i 's/^PasswordAuthentication.*$/PasswordAuthentication yes/' /etc/ssh/sshd_config
+          systemctl restart sshd.service
+
+          #Remove old pkg
+          sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc docker-buildx podman-docker containerd runc | cut -f1)
+
+          # Add Docker's official GPG key:
+          sudo apt update > /dev/null
+          sudo apt install -y ca-certificates curl
+          sudo install -m 0755 -d /etc/apt/keyrings
+          sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+          sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+          # Add the repository to Apt sources:
+          sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+          sudo apt update > /dev/null
+
+          #Install Docker's pkg
+          sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+          cd /home/vagrant/docker/
+
+          #Run containers group
+          #sudo docker compose up -d
+  	  SHELL
+
+
+end
