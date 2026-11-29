@@ -80,6 +80,8 @@ docker compose up -d
 
 <img width="1400" height="1050" alt="image" src="https://github.com/user-attachments/assets/0a6dc23b-aea1-453e-a31f-7b26ec24ce2e" />
 
+Дашборд выгружен в "2Pavel Smirnov-1795979554964.json" и приложен к остальным файлам.
+
 
 
 
