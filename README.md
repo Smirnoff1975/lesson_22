@@ -58,7 +58,27 @@ docker compose up -d
 Далее добавляем источник, переходим Connections - Data sources - New - Prometheus (строка подключения http://172.20.0.10:9090)
 <img width="1393" height="970" alt="image" src="https://github.com/user-attachments/assets/0d1944d8-067d-4188-972d-cebdf7bc578e" />
 
-Теперь добавим дашборд и первый график Dashboards - New - New dashboard - Add visualizations, аналогично добавляются еще три графика, а при сохранении дашборда даем ему имя "Pavel Smirnov" согласно требования ДЗ.
+Теперь добавим дашборд и первый график Dashboards - New - New dashboard - Add visualizations, аналогично добавляются еще три графика (панели), а при сохранении дашборда даем ему имя "Pavel Smirnov" согласно требования ДЗ.
+
+Панель 1: CPU usage (загрузка процессора)
+Тип: график, временной ряд
+Метрика, в %: 100-(avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) )*100
+
+Панель 2: Disk usage (% занятого места на файловых системах)
+Тип: bar диаграмма, для FS за исключением tmpfs и ramfs
+Метрика, в %: (1 - node_filesystem_avail_bytes{fstype!="tmpfs", fstype!="ramfs"} / node_filesystem_size_bytes{fstype!="tmpfs", fstype!="ramfs"}) * 100
+Отсечка критического значения 60% (для примера)
+
+Панель 3: RAM usage (% занятой оперативной памяти)
+Тип: график, временной ряд
+Метрика, в %: (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes * 100)
+
+Панель 4: Network (скорость вх/исх)
+Тип: график, временной ряд
+Метрика 1, в бит/сек: avg by (instance) (rate(node_network_receive_bytes_total{device!="lo"}[5m]))*8
+Метрика 2, в бит/сек: avg by (instance) (rate(node_network_transmit_bytes_total{device!="lo"}[5m]))*8
+
+<img width="1400" height="1050" alt="image" src="https://github.com/user-attachments/assets/0a6dc23b-aea1-453e-a31f-7b26ec24ce2e" />
 
 
 
