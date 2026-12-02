@@ -28,6 +28,7 @@
 
 # Среда выполнения
   VirtualBox 7.0.10, Vagrant 2.4.9, ВМ - Ubuntu 22.04, хост Windows-10
+  мониторинг prometheus v2.53.5 + node-exporter v1.10.2 + grafana 12.4.1 
 
 # Протокол выполнения
 ```
@@ -58,6 +59,7 @@ docker compose up -d
 Далее добавляем источник, переходим Connections - Data sources - New - Prometheus (строка подключения http://172.20.0.10:9090)
 ```
 <img width="1393" height="970" alt="image" src="https://github.com/user-attachments/assets/0d1944d8-067d-4188-972d-cebdf7bc578e" />
+
 ```
 Теперь добавим дашборд и первый график Dashboards - New - New dashboard - Add visualizations, аналогично добавляются еще три графика (панели), а при сохранении дашборда даем ему имя "Pavel Smirnov" согласно требования ДЗ.
 
@@ -81,8 +83,9 @@ docker compose up -d
 ```
 <img width="1400" height="1050" alt="image" src="https://github.com/user-attachments/assets/0a6dc23b-aea1-453e-a31f-7b26ec24ce2e" />
 
+```
 Дашборд выгружен в "2Pavel Smirnov-1795979554964.json" и приложен к остальным файлам.
-
+```
 
 
 
