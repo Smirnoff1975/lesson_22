@@ -30,7 +30,7 @@
   VirtualBox 7.0.10, Vagrant 2.4.9, ВМ - Ubuntu 22.04, хост Windows-10
 
 # Протокол выполнения
-
+```
 Соберем стенд в виде ВМ Ubuntu 22.04 и четырех контейнеров docker: prometheus, node-exporter, grafana и alertmanager.
 Ubuntu hostname - srv, ip-192.168.0.114, user - vagrant/vagrant.
 Все файлы первичной настройки контейнеров и систем разместим рядом с vargantfile, при запуске машины они будут синхронизированы в /home/vagrant/docker.
@@ -56,8 +56,9 @@ docker compose up -d
 Системы запущены, запустим браузер и подключимся к grafanf через http://192.168.0.114:3000/
 При первом входе меняем пароль пользователя admin.
 Далее добавляем источник, переходим Connections - Data sources - New - Prometheus (строка подключения http://172.20.0.10:9090)
+```
 <img width="1393" height="970" alt="image" src="https://github.com/user-attachments/assets/0d1944d8-067d-4188-972d-cebdf7bc578e" />
-
+```
 Теперь добавим дашборд и первый график Dashboards - New - New dashboard - Add visualizations, аналогично добавляются еще три графика (панели), а при сохранении дашборда даем ему имя "Pavel Smirnov" согласно требования ДЗ.
 
 Панель 1: CPU usage (загрузка процессора)
@@ -77,7 +78,7 @@ docker compose up -d
 Тип: график, временной ряд
 Метрика 1, в бит/сек: avg by (instance) (rate(node_network_receive_bytes_total{device!="lo"}[5m]))*8
 Метрика 2, в бит/сек: avg by (instance) (rate(node_network_transmit_bytes_total{device!="lo"}[5m]))*8
-
+```
 <img width="1400" height="1050" alt="image" src="https://github.com/user-attachments/assets/0a6dc23b-aea1-453e-a31f-7b26ec24ce2e" />
 
 Дашборд выгружен в "2Pavel Smirnov-1795979554964.json" и приложен к остальным файлам.
